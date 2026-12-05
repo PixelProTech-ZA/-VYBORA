@@ -16,9 +16,9 @@
   "ratelimits": [
     { "name": "BURST_LIMITER", "namespace_id": "7301", "simple": { "limit": 30, "period": 60 } }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
   // Recommended for admin settings, statistics and reliable daily limits:
   //   npx wrangler d1 create vybora
   // then add a comma above and paste the id here. Tables are created automatically.
-  // "d1_databases": [{ "binding": "DB", "database_name": "vybora", "database_id": "PASTE-ID" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "vybora", "database_id": "d9f237a9-8c94-4c5a-b234-beed8f05eb3d" }]
 }
