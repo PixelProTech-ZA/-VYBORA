@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "VYBORA: AI Social & Confidence Wingman",
+  "short_name": "VYBORA",
+  "description": "Drop the message. Read the vibe. Find your words. Adults only.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "categories": ["lifestyle", "social"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "screenshots": [
+    { "src": "screenshot-phone.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "VYBORA home" },
+    { "src": "screenshot-wide.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "VYBORA on a larger screen" }
+  ],
+  "shortcuts": [
+    { "name": "Text Charts", "url": "/#charts", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Her Reply", "url": "/#analyse", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Real-Life Coach", "url": "/#coach", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": { "action": "/share", "method": "POST", "enctype": "multipart/form-data", "params": { "title": "title", "text": "text" } }
+}

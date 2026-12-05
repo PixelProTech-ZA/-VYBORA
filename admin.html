@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090909">
+<title>VYBORA Admin</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body class="admin-body">
+<main class="admin">
+  <h1>VYBORA Admin</h1>
+  <form id="login" class="panel">
+    <div class="field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Unlock</button>
+    <p class="why">The token stays in this tab's memory only. Reloading locks the panel.</p>
+  </form>
+  <p id="msg" class="why" role="status"></p>
+  <div id="dash"></div>
+  <p><a href="/">Back to the app</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "vybora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VYBORA: AI social and confidence wingman by PixelProTech Solutions",
+  "author": "Lindokuhle Mabika",
+  "homepage": "https://pixelprotech.co.za",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test.mjs",
+    "deploy": "npm test && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.36.0" }
+}

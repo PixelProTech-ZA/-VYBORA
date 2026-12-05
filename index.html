@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYBORA · AI Social &amp; Confidence Wingman</title>
+<meta name="description" content="Drop the message. Read the vibe. Find your words. An adults-only AI social and confidence wingman by PixelProTech Solutions.">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" id="skip" href="#view">Skip to content</a>
+<aside class="side">
+  <a class="brand" href="#home"><img src="icon.svg" alt="" width="34" height="34"><span>VYBORA</span></a>
+  <nav id="side-nav" aria-label="Main"></nav>
+  <p class="side-note">Adults only · 18+</p>
+</aside>
+<header class="top">
+  <a class="brand" href="#home"><img src="icon.svg" alt="" width="30" height="30"><span>VYBORA</span></a>
+  <button type="button" class="btn small ghost" id="install" hidden>Install</button>
+</header>
+<div class="page">
+  <div id="banner" class="banner" role="status"></div>
+  <main id="view" tabindex="-1"><noscript><p>VYBORA needs JavaScript.</p></noscript></main>
+  <footer>
+    <p>An independent digital product conceived and developed by Lindokuhle Mabika under PixelProTech Solutions.</p>
+    <p><a href="https://pixelprotech.co.za" target="_blank" rel="noopener noreferrer">pixelprotech.co.za</a> · <a href="#settings">Privacy &amp; About</a> · 18+</p>
+  </footer>
+</div>
+<nav class="bottom" id="bottom-nav" aria-label="Main"></nav>
+<dialog id="sheet" class="sheet" aria-label="More sections">
+  <nav id="sheet-nav"></nav>
+  <button type="button" class="btn ghost wide" id="sheet-close">Close</button>
+</dialog>
+<dialog id="gate" class="gate" aria-labelledby="gate-title">
+  <div id="gate-body">
+    <img src="icon.svg" alt="" width="56" height="56">
+    <h2 id="gate-title">Adults only</h2>
+    <p>VYBORA covers dating and sexual wellness. It is for people aged 18 and over, and it is built around consent and respect.</p>
+    <button type="button" class="btn wide" id="gate-yes">I'm 18 or older</button>
+    <button type="button" class="btn ghost wide" id="gate-no">I'm under 18</button>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>
