@@ -1,5 +1,5 @@
 // Offline app shell. API calls and admin are never cached. Bump VERSION when files change.
-const VERSION = 'vybora-v1';
+const VERSION = 'vybora-v2';
 const SHELL = ['/', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'fraunces-600.woff2', 'fraunces-700.woff2', 'manrope-400.woff2', 'manrope-600.woff2', 'manrope-800.woff2'];
