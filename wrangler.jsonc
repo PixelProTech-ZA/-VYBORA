@@ -7,8 +7,8 @@
   // and worker.js serves only an explicit allow-list.
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
   "vars": {
-    "AI_MODEL": "anthropic/claude-haiku-5.5",
-    "AI_FALLBACK_MODEL": "google/gemini-3.1-flash-lite",
+    "AI_MODEL": "google/gemma-4-31b-it:free",
+    "AI_FALLBACK_MODEL": "google/gemma-4-26b-a4b-it:free",
     "AI_MAX_TOKENS": "1400",
     "LIMIT_DAILY_PER_VISITOR": "25",
     "LIMIT_DAILY_GLOBAL": "500"
