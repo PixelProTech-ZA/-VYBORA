@@ -42,7 +42,7 @@ export async function generate(env, config, module, input) {
       },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) { await res.body?.cancel(); throw upstreamError(res.status); }
+    if (!res.ok) { console.error('UPSTREAM', res.status, (await res.text()).slice(0, 500)); throw upstreamError(res.status); }
     data = await res.json();
   } catch (err) {
     if (err instanceof ApiError) throw err;
