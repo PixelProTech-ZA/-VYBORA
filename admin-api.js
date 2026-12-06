@@ -28,14 +28,13 @@ async function authorise(request, env) {
 }
 
 async function testConnection(env, timeoutMs) {
-  if (!env.OPENROUTER_API_KEY) return { ok: false, detail: 'No OPENROUTER_API_KEY secret is set.' };
+  if (!env.GEMINI_API_KEY) return { ok: false, detail: 'No GEMINI_API_KEY secret is set.' };
   try {
-    const res = await fetch(`${baseUrl(env)}/key`, { headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}` }, signal: AbortSignal.timeout(timeoutMs) });
-    if (!res.ok) return { ok: false, detail: `OpenRouter answered with HTTP ${res.status}.` };
-    const { data } = await res.json();
-    return { ok: true, detail: 'Key accepted by OpenRouter.', usage: data?.usage ?? null, limitRemaining: data?.limit_remaining ?? null };
+    const res = await fetch(`${baseUrl(env)}/models`, { headers: { Authorization: `Bearer ${env.GEMINI_API_KEY}` }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok) return { ok: false, detail: `Gemini answered with HTTP ${res.status}.` };
+    return { ok: true, detail: 'Key accepted by Gemini.', usage: null, limitRemaining: null };
   } catch {
-    return { ok: false, detail: 'Could not reach OpenRouter.' };
+    return { ok: false, detail: 'Could not reach Gemini.' };
   }
 }
 
@@ -45,7 +44,7 @@ export async function handleAdmin(request, env, path) {
     return json({
       config: await loadConfig(env),
       stats: await stats(env),
-      status: { apiKeySet: Boolean(env.OPENROUTER_API_KEY), database: Boolean(env.DB), edgeRateLimit: Boolean(env.BURST_LIMITER) },
+      status: { apiKeySet: Boolean(env.GEMINI_API_KEY), database: Boolean(env.DB), edgeRateLimit: Boolean(env.BURST_LIMITER) },
     });
   }
   if (path === '/api/admin/config' && request.method === 'POST') {
