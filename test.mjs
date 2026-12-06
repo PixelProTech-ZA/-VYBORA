@@ -13,7 +13,7 @@ globalThis.fetch = async (url, init) => { sent.push({ url, init }); return upstr
 const good = () => Response.json({ model: 'stub/model', choices: [{ message: { content: '```json\n' + JSON.stringify(reply) + '\n```' }, finish_reason: 'stop' }], usage: { prompt_tokens: 10, completion_tokens: 5 } });
 
 let ip = 0;
-const env = (extra = {}) => ({ OPENROUTER_API_KEY: 'sk-test-secret', ASSETS: { fetch: async () => new Response('file') }, ...extra });
+const env = (extra = {}) => ({ GEMINI_API_KEY: 'sk-test-secret', ASSETS: { fetch: async () => new Response('file') }, ...extra });
 const ctx = { waitUntil: (p) => p };
 async function call(path, { body, e = env(), headers = {}, method } = {}) {
   const init = { method: method || (body ? 'POST' : 'GET'), headers: { 'CF-Connecting-IP': headers.ip || `10.0.0.${++ip}`, ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers } };
@@ -116,7 +116,7 @@ test('daily and burst limits', async () => {
 });
 
 test('missing key is reported honestly', async () => {
-  const { data } = await ai('emoji', SAMPLES.emoji, { e: env({ OPENROUTER_API_KEY: undefined }) });
+  const { data } = await ai('emoji', SAMPLES.emoji, { e: env({ GEMINI_API_KEY: undefined }) });
   assert.equal(data.error.code, 'ai_not_configured');
 });
 

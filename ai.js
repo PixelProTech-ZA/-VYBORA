@@ -1,9 +1,9 @@
-// AI service layer: the only code that talks to OpenRouter.
+// AI service layer: the only code that talks to Gemini.
 
 import { ApiError } from './guard.js';
 import { buildMessages } from './prompts.js';
 
-export const baseUrl = (env) => env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
+export const baseUrl = (env) => env.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai';
 
 export class UpstreamError extends ApiError {
   constructor(status, code, message, upstream) {
@@ -21,15 +21,13 @@ function upstreamError(status) {
 }
 
 export async function generate(env, config, module, input) {
-  if (!env.OPENROUTER_API_KEY) throw new ApiError(503, 'ai_not_configured', 'AI is not connected yet. The administrator needs to add the OpenRouter key.');
+  if (!env.GEMINI_API_KEY) throw new ApiError(503, 'ai_not_configured', 'AI is not connected yet. The administrator needs to add the Gemini key.');
   const payload = {
     messages: buildMessages(module, input),
     max_tokens: config.maxTokens,
     temperature: module === 'wellness' ? Math.min(config.temperature, 0.4) : config.temperature,
-    provider: { data_collection: config.dataCollection },
   };
-  if (config.fallbackModel && config.fallbackModel !== config.model) payload.models = [config.model, config.fallbackModel];
-  else payload.model = config.model;
+  payload.model = config.model;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), config.timeoutMs);
@@ -39,10 +37,8 @@ export async function generate(env, config, module, input) {
       method: 'POST',
       signal: controller.signal,
       headers: {
-        Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${env.GEMINI_API_KEY}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': env.APP_URL || 'https://pixelprotech.co.za',
-        'X-Title': 'VYBORA',
       },
       body: JSON.stringify(payload),
     });

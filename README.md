@@ -40,7 +40,7 @@ npm test                           # uses a stubbed AI; costs nothing
 ```bash
 npx wrangler login
 npm run deploy
-npx wrangler secret put OPENROUTER_API_KEY
+npx wrangler secret put GEMINI_API_KEY
 npx wrangler secret put ADMIN_TOKEN      # 24+ random characters
 npx wrangler secret put HASH_SALT        # any other random string
 ```
@@ -83,7 +83,7 @@ Variables go in `wrangler.jsonc` under `vars`. Values saved in the admin panel o
 
 Check that the model IDs are still listed at https://openrouter.ai/models. If a model returns errors, change it in `/admin`. With `deny`, some models have no eligible provider.
 
-Keep `OPENROUTER_BASE_URL` unset in production. It exists only to point local testing at a stub, and your key is sent to whatever it names.
+Keep `AI_BASE_URL` unset in production. It exists only to point local testing at a stub, and your key is sent to whatever it names.
 
 ## Android
 

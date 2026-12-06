@@ -29,7 +29,7 @@ async function handleAi(request, env, ctx) {
 
   const input = validate(module, body.input, config.maxInputChars);
   checkAdultContent(input);
-  if (!env.OPENROUTER_API_KEY) throw new ApiError(503, 'ai_not_configured', 'AI is not connected yet. The administrator needs to add the OpenRouter key.');
+  if (!env.GEMINI_API_KEY) throw new ApiError(503, 'ai_not_configured', 'AI is not connected yet. The administrator needs to add the Gemini key.');
 
   const now = Date.now();
   const day = new Date(now).toISOString().slice(0, 10);
@@ -60,7 +60,7 @@ async function handleApi(request, env, ctx, path) {
   checkOrigin(request);
   if (path === '/api/config' && request.method === 'GET') {
     const c = await loadConfig(env);
-    return json({ aiReady: Boolean(env.OPENROUTER_API_KEY), features: c.features, maintenance: c.maintenance, announcement: c.announcement, dailyLimit: c.dailyPerVisitor, maxInputChars: c.maxInputChars });
+    return json({ aiReady: Boolean(env.GEMINI_API_KEY), features: c.features, maintenance: c.maintenance, announcement: c.announcement, dailyLimit: c.dailyPerVisitor, maxInputChars: c.maxInputChars });
   }
   if (path === '/api/ai') {
     if (request.method !== 'POST') throw new ApiError(405, 'method', 'Use POST.');
